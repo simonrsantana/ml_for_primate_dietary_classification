@@ -1,70 +1,62 @@
-# Primate Classification ML Pipeline
+# Machine Learning for Dietary Classification from Dental Microtexture
 
-This repository contains a modular Machine Learning pipeline for classifying primate samples based on dental microtexture data.
+This repository provides the Python implementation for the methodology described in the article: **"Machine Learning Approaches to Dietary Classification from Dental Microtexture in Primates"**.
 
-## Project Structure
+The pipeline is designed to automate the classification of primate samples into dietary groups and species using dental microtexture (DMT) data. It handles the full analytical workflow—from preprocessing and feature engineering to model evaluation and visualization.
 
-```
-.
-├── configs/            # Configuration files (YAML)
-├── data/
-│   ├── raw/            # Raw Excel data
-│   ├── variables/      # Text files with variable lists
-│   └── processed/      # Processed datasets (Pickle)
-├── models/             # Model checkpoints and parameters
-├── notebooks/          # Jupyter notebooks for interactive analysis
-├── results/
-│   ├── figures/        # Generated plots (ROC, Confusion Matrix, etc.)
-│   └── results_*.pkl   # Saved evaluation metrics
-├── src/                # Core source code
-│   ├── data_loader.py  # Data ingestion
-│   ├── preprocessing.py # Data transformations and cleaning
-│   ├── models.py       # Model factory and checkpointing
-│   ├── evaluation.py   # Cross-validation and metrics
-│   ├── visualization.py # Plotting functions
-│   └── utils.py        # Generic helpers
-├── main.py             # CLI entry point
-└── README.md
-```
+## Getting Started
 
-## Setup
+### Prerequisites
+The code is tested with **Python 3.11.7**. Key dependencies include:
+* `scikit-learn`, `xgboost`, `ngboost` (Modeling)
+* `pandas`, `numpy`, `scipy` (Data processing)
+* `statsmodels` (Statistical testing)
+* `matplotlib`, `seaborn` (Visualization)
 
-Ensure you have Python 3.11+ installed. Install dependencies:
-
+Install all requirements via pip:
 ```bash
-pip install pandas numpy matplotlib seaborn scipy scikit-learn xgboost ngboost pyyaml
+pip install -r requirements.txt
 ```
 
-## Usage
-
-### Command Line Interface (CLI)
-
-You can run the full pipeline from the command line:
-
+### Quick Start
+To reproduce the analysis using the default Linear Discriminant Analysis (LDA) model:
 ```bash
-# Run LDA on all variable subsets
-python main.py --model LDA --dataset all --target both
-
-# Run Logistic Regression with Lasso using a config file for hyperparameters
-python main.py --model LogReg_Lasso --config configs/default_config.yaml
+python3 main.py --model LDA --dataset all --target both
 ```
 
-**Available CLI Flags:**
-- `--model`: Model to use (LDA, QDA, RF, LogReg, LogReg_Lasso, LogReg_ElasticNet, NB, SVM, XGB, NGB).
-- `--dataset`: Variable subset (iso, ssfa, extra, all).
-- `--target`: Classification target (group, species, both).
-- `--config`: Path to a YAML file with hyperparameters.
-- `--no_plots`: Disable plot generation.
+To run a more complex model like an ElasticNet Logistic Regression using a specific configuration:
+```bash
+python3 main.py --model LogReg_ElasticNet --config configs/default_config.yaml
+```
 
-### Jupyter Notebook
+## Pipeline Overview
 
-For an interactive tutorial and step-by-step analysis, see:
-`notebooks/pipeline_usage_example.ipynb`
+The `main.py` script executes the following sequence:
+1.  **Data Ingestion**: Loads raw DMT data and expert-curated variable lists.
+2.  **Preprocessing**: Performs Anderson-Darling normality tests, applies Yeo-Johnson transformations where necessary, filters outliers (3σ), and standardizes features.
+3.  **VIF Filtering**: Optional multi-collinearity check to remove redundant variables (default threshold = 2.0).
+4.  **Cross-Validation**: Evaluation via Leave-One-Out (LOOCV) or K-Fold.
+5.  **Checkpointing**: Saves the trained model objects and hyperparameter logs to the `models/` directory.
 
-## Features
+## Repository Layout
 
-- **Preprocessing**: Automatic normality testing (Anderson-Darling) and transformation (Yeo-Johnson), outlier removal, and standardization.
-- **Dimensionality Reduction**: Support for PCA and LDA visualization.
-- **Evaluation**: Robust Leave-One-Out Cross-Validation (LOOCV) or K-Fold CV.
-- **Checkpointing**: Every run saves model parameters and hyperparameters to the `models/` directory.
-- **Visualization**: Automatic generation of ROC curves and Confusion Matrices.
+* `src/`: Core logic (data loading, preprocessing, model definitions, and evaluation).
+* `data/`: Raw Excel datasets and variable definitions.
+* `configs/`: YAML files for managing model hyperparameters.
+* `notebooks/`: `pipeline_usage_example.ipynb` for step-by-step interactive analysis.
+* `results/`: Output metrics (`.csv` and `.pkl`) and optional figures.
+
+## Usage Details
+
+Run all supported models at once:
+```bash
+python3 main.py --model ALL
+```
+
+Generate visualization plots (ROC curves and Confusion Matrices):
+```bash
+python3 main.py --model LDA --plots
+```
+
+---
+*Note: This repository is intended for scientific use. For specific implementation details or to report issues, please consult the source code or open an issue.*
