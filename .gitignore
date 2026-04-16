@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.DS_Store
+
+# Ignore local results and models to keep the repo lightweight
+results/
+models/
+data/processed/
+
+# IDE specific files
+.vscode/
+.idea/

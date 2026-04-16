@@ -1,0 +1,1 @@
+Isotropy1 Amplitude DomWave MaxAmpl Isotropy2 MaxDensF MeanDepthF MeanDensF

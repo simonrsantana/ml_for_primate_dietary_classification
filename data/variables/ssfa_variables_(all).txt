@@ -1,0 +1,1 @@
+SRCth SRC RegMinS RLY RegCo FComplex FDimen SMaxComp HAsfc9 HAsfc81 CustHAsfc MedHAsfc MeanAsfc MeanHASfc StdDevAsfc MasAsfc Eplsar New_Eplsar FractDim YMax RegMaxS RegLS MeanHAsfc MadAsfc
